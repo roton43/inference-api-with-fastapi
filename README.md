@@ -97,10 +97,10 @@ This creates `model/pipeline.pkl`.
 ```bash
 fastapi dev main.py
 ```
-The server runs at **http://localhost:8000**
+The server runs at **https://sentiment-analysis-wc97.onrender.com**
 
 ### 5. Explore the Docs
-Open **http://localhost:8000/docs** for the interactive Swagger UI.
+Open **https://sentiment-analysis-wc97.onrender.com/docs** for the interactive Swagger UI.
 
 ---
 
