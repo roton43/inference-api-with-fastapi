@@ -1,4 +1,5 @@
-from fastapi import FastAPI, HTTPException, Request, status, Depends
+from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import joblib
 from pathlib import Path
@@ -17,6 +18,15 @@ app = FastAPI(
     description="API for predicting sentiment of product reviews using a trained machine learning model.",
     version="1.0.0"
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],           
+    allow_credentials=True,
+    allow_methods=["*"],           
+    allow_headers=["*"],           
+)
+
 
 class ReviewRequest(BaseModel):
     review: str = Field(
@@ -51,10 +61,13 @@ async def health_check():
 async def predict_sentiment(request: ReviewRequest):
     try:
         review_text = request.review
-        prediction = pipeline.predict([review_text])[0]
+        prediction = pipeline.predict([review_text])[0]          
         confidence = max(pipeline.predict_proba([review_text])[0])
-        sentiment_label = "Positive" if prediction == 1 else "Negative"
-        return PredictionResponse(sentiment=sentiment_label, confidence=confidence,message="Prediction successful!")
+        return PredictionResponse(
+            sentiment=prediction,                                 
+            confidence=confidence,
+            message="Prediction successful!"
+        )
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
     
