@@ -59,7 +59,7 @@ review_text = st.text_area(
 
 col1, col2 = st.columns([1, 4])
 with col1:
-    analyze_btn = st.button("🔍 Analyze", type="primary", use_container_width=True)
+    analyze_btn = st.button("Analyze", type="primary", use_container_width=True)
 with col2:
     st.caption("Click Analyze to get the sentiment prediction.")
 
