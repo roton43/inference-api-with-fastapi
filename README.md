@@ -97,10 +97,10 @@ This creates `model/pipeline.pkl`.
 ```bash
 fastapi dev main.py
 ```
-The server runs at **https://sentiment-analysis-wc97.onrender.com**
+The server runs at **http://localhost:8000**
 
 ### 5. Explore the Docs
-Open **https://sentiment-analysis-wc97.onrender.com/docs** for the interactive Swagger UI.
+Open **http://localhost:8000/docs** for the interactive Swagger UI.
 
 ---
 
@@ -113,28 +113,37 @@ python test_api.py
 
 Expected output:
 ```
--------------------------------------------------------
-  TEST 1 – GET /  (API Info)
--------------------------------------------------------
-  Status : 200
-  Body   : { "name": "Spam Classifier API", ... }
--------------------------------------------------------
-  TEST 2 – GET /health  (Health Check)
--------------------------------------------------------
-  Status : 200
-  Body   : { "status": "ok", "model_loaded": true, ... }
--------------------------------------------------------
-  TEST 3 – POST /predict  (Spam examples)
--------------------------------------------------------
-  [SPAM]  conf=0.9793  "WINNER!! You have been selected ..."
-  [SPAM]  conf=0.9798  "FREE entry! Win FA Cup final tickets ..."
-  [SPAM]  conf=0.9871  "Congratulations! You won a brand-new iPhone ..."
--------------------------------------------------------
-  TEST 4 – POST /predict  (Ham examples)
--------------------------------------------------------
-  [HAM]  conf=0.9907  "Hey, are you free this weekend? ..."
-  [HAM]  conf=0.9880  "The meeting has been rescheduled to 3 PM ..."
-  [HAM]  conf=0.9761  "Don't forget we have dinner reservations ..."
+Testing GET /
+Status: 200
+Response: {'name': 'Sentiment Analysis API', 'description': 'API for predicting sentiment of product reviews using a trained machine learning model.', 'version': '1.0.0'}
+
+
+
+Testing GET /health
+Status: 200
+Response: {'status': 'OK', 'model_loaded': True, 'model_path': 'model/sentiment_pipeline.pkl', 'message': 'API is up and running!'}
+
+
+
+Testing POST /predict (Positive)
+Status: 200
+Response: {'sentiment': 'Positive', 'confidence': 0.9241015659825156, 'message': 'Prediction successful!'}
+
+
+
+Testing POST /predict (Negative)
+Status: 200
+Response: {'sentiment': 'Negative', 'confidence': 0.954134860289378, 'message': 'Prediction successful!'}
+
+
+
+Testing POST /predict (Empty - should fail)
+Status: 422
+Error: {"detail":[{"type":"string_too_short","loc":["body","review"],"msg":"String should have at least 1 character","input":"","ctx":{"min_length":1}}]}
+
+
+
+Done! Check all responses above.
 ```
 
 ---
